@@ -1,0 +1,23 @@
+.obs { margin:0; background:transparent; font:16px Arial,sans-serif; overflow:hidden }
+.obs .stage { height:100vh; width:100vw }
+.stage { position:relative; container-type:size; isolation:isolate }
+#screen { position:absolute; inset:0; pointer-events:none; font-family:Arial,sans-serif; text-align:start }
+#screen[hidden] { display:none }
+#screen .graphic {
+  box-sizing:border-box; position:absolute; bottom:7%; width:55%; left:4%;
+  padding:2.25cqw 2.65cqw; border:0.13cqw solid #ffffff35; border-radius:2.25cqw;
+  background:linear-gradient(115deg,#211f36f7,#100f1df5);
+  color:white; box-shadow:0 1cqw 2cqw #0003; overflow:hidden;
+}
+#screen .graphic::before { content:''; position:absolute; top:0; left:0; bottom:0; width:.78cqw; background:var(--accent) }
+#screen[data-position=br] .graphic { left:auto; right:4% }
+#screen[data-position=center] .graphic { left:50%; bottom:50%; transform:translate(-50%,50%); width:62% }
+#screen .top, #screen .bottom { display:flex; justify-content:space-between; gap:1cqw; align-items:center; font-weight:600; font-size:1.95cqw; line-height:1.25 }
+#screen .top { color:var(--accent); text-transform:uppercase; letter-spacing:.06cqw }
+#screen .big { font-weight:750; font-size:3.45cqw; line-height:1.12; margin:1.4cqw 0; overflow-wrap:anywhere; letter-spacing:-.1cqw }
+#screen .bottom { color:#dcdce8; font-weight:500; flex-wrap:wrap }
+#screen .bottom bdi { overflow-wrap:anywhere; max-width:100% }
+#screen time { font-variant-numeric:tabular-nums; color:white }
+#screen .won { animation:pop .42s ease-out }
+@keyframes pop { from { opacity:0; translate:0 1.3cqw } to { opacity:1; translate:0 0 } }
+@media (prefers-reduced-motion:reduce) { #screen .won { animation:none } }

@@ -1,0 +1,13 @@
+{
+  "name": "openstreamkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local giveaway controls, chat entries and a transparent OBS overlay",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenStreamKit · Studio</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/overlay.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand" dir="ltr"><img src="/logo.svg" alt="">OpenStreamKit</div>
+    <span class="connection" id="connection" role="status"></span>
+    <select id="lang" aria-label="Language" dir="ltr"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select>
+    <button id="help" class="ghost" data-t="guide"></button>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><p class="eyebrow" id="round"></p><h1 data-t="studio"></h1></div>
+      <button class="plain" id="reset"><span aria-hidden="true">↻</span> <span data-t="reset"></span></button>
+    </div>
+    <section id="stats" class="stats">
+      <div><span data-t="entries"></span><strong id="total">0</strong></div>
+      <div><span data-t="chatters"></span><strong id="chatters">0</strong></div>
+      <div><span data-t="duplicates"></span><strong id="duplicates">0</strong></div>
+      <div><span data-t="winners"></span><strong id="count">0</strong></div>
+    </section>
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <div class="row"><h2 data-t="controls"></h2><span class="badge" id="badge"></span></div>
+          <div class="fields">
+            <label class="wide"><span data-t="title"></span><input id="title" maxlength="60" dir="auto" required></label>
+            <label><span data-t="keyword"></span><input id="keyword" maxlength="24" dir="auto" required></label>
+            <label><span data-t="duration"></span><select id="minutes">
+              <option value="0" data-t="manual"></option>
+              <option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option>
+            </select></label>
+          </div>
+          <div class="row actions">
+            <button class="primary" id="action" disabled></button>
+            <button class="secondary" id="save" data-t="save" hidden></button>
+          </div>
+          <p class="hint" id="note"></p>
+        </section>
+        <section class="card">
+          <div class="row"><h2 data-t="people"></h2><button class="text" id="chat" data-t="chat"></button></div>
+          <div class="paste">
+            <textarea id="names" rows="3" dir="auto" aria-label="Usernames" maxlength="100000"></textarea>
+            <button id="add" class="secondary" data-t="add"></button>
+          </div>
+          <div id="entryList" class="list"></div>
+          <p id="remaining" class="hint"></p>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card">
+          <div class="row"><h2 data-t="preview"></h2>
+            <label class="switch"><input type="checkbox" id="visible"><span data-t="visible"></span></label>
+          </div>
+          <div class="stage" id="preview">
+            <div id="screen"></div><span class="hiddenLabel" id="hiddenLabel" data-t="hidden" hidden></span>
+          </div>
+          <div class="row url">
+            <a href="/overlay" target="_blank" rel="noopener" id="url" dir="ltr"></a>
+            <button id="copy" class="secondary" data-t="copy"></button>
+          </div>
+          <div class="fields">
+            <label><span data-t="color"></span><span class="swatch"><input type="color" id="color" value="#c2ff76"><output id="colorValue" dir="ltr"></output></span></label>
+            <label><span data-t="position"></span><select id="position">
+              <option value="bl" data-t="bl"></option><option value="center" data-t="center"></option><option value="br" data-t="br"></option>
+            </select></label>
+          </div>
+          <button id="applyOverlay" class="secondary" data-t="save" hidden></button>
+        </section>
+        <section class="card">
+          <div class="row"><h2 data-t="winners"></h2><button class="text" id="csv" data-t="csv" disabled></button></div>
+          <ol class="list" id="winnerList" aria-live="polite"></ol>
+          <p class="hint" id="winnerHint" data-t="noWinner"></p>
+        </section>
+      </div>
+    </div>
+    <footer><span dir="ltr">OpenStreamKit v0.1.0</span><span data-t="memory"></span></footer>
+  </main>
+  <dialog id="dialog">
+    <div class="row"><h2 id="dialogTitle"></h2><button id="dismiss" class="plain" aria-label="Close">×</button></div>
+    <p id="description"></p>
+    <code id="endpoint" dir="ltr"></code>
+    <button id="confirm" class="primary"></button>
+    <input id="fallback" readonly hidden dir="ltr" aria-label="Copy manually">
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
